@@ -4,7 +4,7 @@ const projects = {
       ["diriyah.webp", "Aerial view of the Diriyah development"],
       ["diriyah-night.webp", "Diriyah development at night"]
     ],
-    title: 'Diriyah', location: 'Saudi Arabia · Precast concrete',
+    title: 'Diriyah',
     fact: ['Band beams', 'Precast framing'],
     summary: 'Corbels on precast columns support the band beams. The floor system uses hollow-core slabs or double tees depending on the span.',
     scope: ['Designed precast band beams.', 'Assigned beam types on floor framing plans to meet design requirements.', 'Detailed connections between structural elements.']
@@ -15,7 +15,7 @@ const projects = {
       ["mosque-beam-model.webp", "Precast beam and slab connection model"],
       ["mosque-beam-detail.webp", "Prestressed I-beam section and detailing"]
     ],
-    title: 'Al-Jahra Mosque', location: 'Kuwait · Prestressed concrete',
+    title: 'Al-Jahra Mosque',
     fact: ['21 m', 'Clear span'], heading: 'Structural system',
     summary: 'Four prestressed concrete I-beams span the hall. Two of them also carry part of the cast-in-place dome.',
     scope: ['The precast beams rest on corbels on 1 m × 1 m cast-in-place columns.', 'Hollow-core slabs sit on ledges along the beams.', 'Cast-in-place walls and beams complete the hybrid concrete structure.']
@@ -25,7 +25,7 @@ const projects = {
       ["flagler.webp", "Waterfront residential towers"],
       ["flagler-evening.webp", "South Flagler House at sunset"]
     ],
-    title: 'South Flagler House', location: 'West Palm Beach, USA · Precast cladding',
+    title: 'South Flagler House',
     fact: ['109', 'Residential units'],
     summary: 'Precast concrete panels form the façades of two waterfront towers at the southern edge of the arts district.',
     scope: ['Analyzed and designed the architectural precast panels for both towers.', 'The development combines residential units with shared amenities, co-working space and retail.']
@@ -37,7 +37,7 @@ const projects = {
       ["teamlab-rhino.webp", "3D Rhino model of the complex surface geometry"],
       ["teamlab-panels.webp", "Cladding panel analysis and computational workflow"]
     ],
-    title: 'teamLab Phenomena', location: 'Abu Dhabi, UAE · Complex geometry',
+    title: 'teamLab Phenomena',
     fact: ['1,000+', 'Complex cladding panels'],
     summary: 'The curved envelope of this Saadiyat Cultural District building combines two cladding materials across its walls and roof.',
     scope: ['Analyzed glass fiber reinforced concrete (GFRC) wall panels.', 'Checked glass reinforced polymer (GRP) roof panels.', 'Used computational models to analyze complex panel shapes.']
@@ -50,7 +50,7 @@ const projects = {
       ["palm-grasshopper.webp", "Grasshopper computational model"],
       ["palm-etabs.webp", "ETABS structural analysis model"]
     ],
-    title: 'Palm Jebel Ali Beach', location: 'Dubai, UAE · Computational design',
+    title: 'Palm Jebel Ali Beach',
     fact: ['Rhino to ETABS', 'Model transfer'],
     summary: 'The beach development’s curved architectural forms required a workflow for translating complex geometry into a structural analysis model.',
     scope: ['Modeled architectural geometry in Rhino.', 'Used Grasshopper to develop the computational model.', 'Developed the structural analysis model in ETABS.']
@@ -61,7 +61,7 @@ const projects = {
       ["area-56-etabs.webp", "ETABS structural analysis model"],
       ["area-56-envelope.webp", "Building-envelope geometry"]
     ],
-    title: 'Area 56', location: 'Dubai, UAE · Structural coordination',
+    title: 'Area 56',
     fact: ['Revit & ETABS', 'Circular structure'],
     summary: 'The circular geometry required close coordination between structural, architectural and building services teams to keep the design practical to build.',
     scope: ['Analyzed and designed the circular structure.', 'Coordinated the structure with architectural and MEP systems.', 'Performed additional verification for the facility’s high risk classification.']
@@ -71,6 +71,34 @@ const projects = {
 const menu = document.querySelector('.menu-toggle'), nav = document.querySelector('#site-nav');
 const dialog=document.querySelector('#project-dialog'), content=document.querySelector('#dialog-content');
 const cards = [...document.querySelectorAll('.project-card')];
+const filters = [...document.querySelectorAll('.filter')];
+function categoryTags(card) {
+  const group = document.createElement('div');
+  group.className = 'project-tags';
+  for (const key of card.dataset.categories.split(' ')) {
+    const filter = filters.find(button => button.dataset.filter === key);
+    if (!filter) continue;
+    const tag = document.createElement('button');
+    tag.type = 'button';
+    tag.textContent = filter.textContent;
+    tag.setAttribute('aria-label', 'Show ' + tag.textContent + ' projects');
+    tag.onclick = () => {
+      if (dialog.open) {
+        trigger = filter;
+        returnHash = '#projects';
+        dialog.close();
+      }
+      history.replaceState(history.state, '', '#projects');
+      filter.click();
+      filter.focus({preventScroll:true});
+      document.querySelector('#projects').scrollIntoView();
+    };
+    group.append(tag);
+  }
+  return group;
+}
+cards.forEach(card => card.querySelector('h3').after(categoryTags(card)));
+
 const projectIds = cards.map(card => card.dataset.project);
 const viewer = document.createElement('dialog');
 viewer.id = 'image-viewer';
@@ -90,6 +118,7 @@ viewer.innerHTML = `
 content.innerHTML = `
   <div class="case-title" aria-live="polite">
     <p class="location"></p><h2 id="dialog-title"></h2>
+    <div class="project-tags"></div>
     <div class="fact"><strong></strong><span></span></div>
   </div>
   <div class="gallery">
@@ -169,7 +198,9 @@ function openProject(id, origin) {
   }
   activeId = id;
   const item = projects[id];
-  part('.location').textContent = item.location;
+  const card = cards.find(card => card.dataset.project === id);
+  part('.location').textContent = card.querySelector('.location').textContent;
+  part('.project-tags').replaceWith(categoryTags(card));
   part('h2').textContent = item.title;
   part('.fact strong').textContent = item.fact[0];
   part('.fact span').textContent = item.fact[1];
@@ -213,8 +244,10 @@ cards.forEach(card => {
 });
 content.querySelectorAll('[data-project-step]').forEach(b => {
   b.onclick = () => {
-    const i = projectIds.indexOf(activeId) + Number(b.dataset.projectStep);
-    openProject(projectIds[(i + projectIds.length) % projectIds.length]);
+    const visible = cards.filter(card => !card.hidden).map(card => card.dataset.project);
+    const ids = visible.includes(activeId) && trigger?.closest('.project-card') ? visible : projectIds;
+    const i = ids.indexOf(activeId) + Number(b.dataset.projectStep);
+    openProject(ids[(i + ids.length) % ids.length]);
   };
 });
 dialog.querySelector('.dialog-close').onclick = () => dialog.close();
@@ -302,7 +335,6 @@ function updateHeader() {
 window.addEventListener('scroll', updateHeader, {passive:true});
 updateHeader();
 
-const filters = [...document.querySelectorAll('.filter')];
 filters.forEach(btn => btn.addEventListener('click', () => {
   filters.forEach(b => {
     b.classList.toggle('active', b === btn);
