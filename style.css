@@ -188,7 +188,7 @@ dialog::backdrop{background:#071421bf;backdrop-filter:blur(5px)}
 .case-title,.scope,.case-nav{grid-column:2;padding-inline:clamp(26px,3vw,42px)}
 .case-title{padding-top:48px}
 .case-title .location{font-size:11px;padding-right:38px}
-.case-title h2{font-size:clamp(32px,3.1vw,42px);font-weight:600;margin:14px 0 22px}
+.case-title h2{font-size:clamp(32px,3.1vw,42px);font-weight:600;margin:14px 0 12px}
 .fact{display:flex;align-items:center;gap:14px;padding:5px 0 5px 14px;border-left:3px solid var(--accent);color:var(--sub);font-size:15px;line-height:1.25}
 .fact strong{color:var(--ink);letter-spacing:-.035em;font-size:25px}
 .scope{padding-block:22px;color:var(--sub);line-height:1.5}
@@ -229,9 +229,9 @@ dialog::backdrop{background:#071421bf;backdrop-filter:blur(5px)}
   #project-dialog{width:100%;height:100dvh;border-radius:0}
   #dialog-content{display:flex;flex-direction:column;max-height:100dvh;height:100dvh}
   .case-title,.scope,.case-nav{padding-inline:20px}
-  .case-title{padding-block:24px 18px;padding-right:62px}
-  .case-title .location{padding:0;font-size:10px}
-  .case-title h2{font-size:clamp(27px,7.4vw,36px);margin:10px 0 14px}
+  .case-title{padding-block:24px 18px}
+  .case-title .location{padding-right:54px;font-size:10px}
+  .case-title h2{padding-right:40px;font-size:clamp(27px,7.4vw,36px);margin:10px 0 9px}
   .fact{padding:0 0 0 10px;font-size:14px;gap:10px}
   .fact strong{font-size:21px}
   .gallery{position:static;flex:none;width:100%;height:auto;min-height:0}
@@ -243,4 +243,17 @@ dialog::backdrop{background:#071421bf;backdrop-filter:blur(5px)}
   .scope h3{margin-top:18px}
   .case-nav{margin-top:auto;font-size:13px;padding-bottom:max(12px,env(safe-area-inset-bottom))}
   #image-viewer .image-bar{padding-bottom:max(10px,env(safe-area-inset-bottom))}
+}
+
+/* Category shortcuts on project cards and inside the case study */
+.project-tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+.project-tags button{
+  border:1px solid #d3dde3;border-radius:20px;background:#f3f6f8;color:#344b5b;
+  padding:6px 12px;font-size:13px;font-weight:500;line-height:1.35
+}
+.project-tags button:is(:hover,:focus-visible){background:var(--ink);color:white;border-color:var(--ink)}
+.case-title .project-tags{margin-bottom:18px}
+@media(max-width:600px){
+  .project-tags button{min-height:36px;padding:6px 10px}
+  .case-title .project-tags{margin-bottom:12px}
 }
