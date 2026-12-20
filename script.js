@@ -7,10 +7,6 @@ const projects = {
   area56:{title:"Area 56",location:"Dubai, UAE · Structural coordination",images:[["area-56-rvt.webp","Revit model of the circular structure"],["area-56-etabs.webp","ETABS structural analysis model"],["area-56-envelope.webp","Building-envelope geometry"]],summary:"A cost-driven project characterized by complex circular geometry, requiring careful structural and analytical consideration. The design required substantial detail and extensive coordination with Architecture and MEP teams for integration and constructability.",scope:["Detailed structural analysis and design of complex circular geometry.","Multidisciplinary coordination with architecture and MEP teams.","Enhanced verification and rigorous engineering judgment due to the facility’s highest-risk classification."],note:"Complex geometry · Revit & ETABS · Multidisciplinary coordination"}
 };
 const menu = document.querySelector('.menu-toggle'), nav = document.querySelector('#site-nav');
-menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Close navigation':'Open navigation')});
-nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open navigation')}));
-const filters=[...document.querySelectorAll('.filter')], cards=[...document.querySelectorAll('.project-card')];
-filters.forEach(btn=>btn.addEventListener('click',()=>{const f=btn.dataset.filter;filters.forEach(b=>{const on=b===btn;b.classList.toggle('active',on);b.setAttribute('aria-pressed',String(on))});cards.forEach(card=>{card.hidden=f!=='all'&&!card.dataset.categories.split(' ').includes(f)})}));
 const dialog=document.querySelector('#project-dialog'), content=document.querySelector('#dialog-content');
 let project=null, slide=0, trigger=null;
 function setSlide(i){slide=(i+project.images.length)%project.images.length;const [src,caption]=project.images[slide];const img=content.querySelector('.gallery-main img');img.src='assets/'+src;img.alt=caption;content.querySelector('.gallery-caption').textContent=caption;content.querySelectorAll('.gallery-thumbs button').forEach((button,j)=>{button.classList.toggle('current',j===slide);button.setAttribute('aria-pressed',String(j===slide))})}
@@ -18,8 +14,74 @@ function openProject(id,el){project=projects[id];if(!project)return;trigger=el;s
  const [prev,next]=content.querySelectorAll('.gallery-nav button');prev.addEventListener('click',()=>setSlide(slide-1));next.addEventListener('click',()=>setSlide(slide+1));content.querySelectorAll('[data-slide]').forEach(b=>b.addEventListener('click',()=>setSlide(Number(b.dataset.slide))));dialog.showModal();document.body.style.overflow='hidden';dialog.querySelector('.dialog-close').focus();dialog.scrollTop=0;
 }
 document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>openProject(b.dataset.open,b)));
+const cards = [...document.querySelectorAll(".project-card")];
 cards.forEach(card=>{const b=card.querySelector('.project-image');b.addEventListener('click',()=>openProject(card.dataset.project,b))});
 dialog.querySelector('.dialog-close').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
 dialog.addEventListener('close',()=>{document.body.style.overflow='';trigger?.focus()});
 dialog.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();setSlide(slide-1)}if(e.key==='ArrowRight'){e.preventDefault();setSlide(slide+1)}});
+
+const header = document.querySelector('header');
+const links = [...nav.querySelectorAll('a')];
+function toggleMenu(open) {
+  nav.classList.toggle('open', open);
+  header.classList.toggle('expanded', open);
+  menu.setAttribute('aria-expanded', String(open));
+  menu.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+}
+menu.addEventListener('click', () => toggleMenu(!nav.classList.contains('open')));
+document.addEventListener('click', event => {
+  if (!menu.contains(event.target)) toggleMenu(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && nav.classList.contains('open')) {
+    toggleMenu(false);
+    menu.focus();
+  }
+});
+header.addEventListener('focusout', event => {
+  if (event.relatedTarget && !header.contains(event.relatedTarget)) toggleMenu(false);
+});
+
+const sections = [...links, header.querySelector('.contact-link')].map(a => document.querySelector(a.hash));
+function updateHeader() {
+  header.classList.toggle('solid', scrollY > 24);
+  const active = sections.filter(section => section.getBoundingClientRect().top <= 110).pop();
+  links.forEach(link => {
+    if (link.hash === '#' + active?.id) link.setAttribute('aria-current','location');
+    else link.removeAttribute('aria-current');
+  });
+}
+window.addEventListener('scroll', updateHeader, {passive:true});
+updateHeader();
+
+const filters = [...document.querySelectorAll('.filter')];
+filters.forEach(btn => btn.addEventListener('click', () => {
+  filters.forEach(b => {
+    b.classList.toggle('active', b === btn);
+    b.setAttribute('aria-pressed', String(b === btn));
+  });
+  const category = btn.dataset.filter;
+  cards.forEach(card => {
+    card.hidden = category !== 'all' && !card.dataset.categories.split(' ').includes(category);
+  });
+}));
+
+const highlights = ['teamlab', 'diriyah', 'palm', 'flagler'];
+const featured = document.querySelector('.featured');
+const backdrop = document.querySelector('.backdrop');
+let current = 0;
+function cycle(step) {
+  current = (current + step + highlights.length) % highlights.length;
+  const key = highlights[current];
+  const item = projects[key];
+  backdrop.src = 'assets/' + item.images[0][0];
+  featured.dataset.open = key;
+  featured.querySelector('strong').textContent = item.title;
+  featured.querySelector('small').textContent = document.querySelector('[data-project="' + key + '"] .location').textContent;
+  document.querySelector('.counter b').textContent = String(current + 1).padStart(2,'0');
+  document.querySelector('.track').style.setProperty('--offset', current * 100 + '%');
+}
+const [previous, next] = document.querySelectorAll('.controls > button');
+previous.addEventListener('click', () => cycle(-1));
+next.addEventListener('click', () => cycle(1));
