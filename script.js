@@ -1,25 +1,272 @@
 const projects = {
-  diriyah: {title:"Diriyah", location:"Saudi Arabia · Precast concrete", images:[["diriyah.webp","Aerial view of the Diriyah development"],["diriyah-night.webp","Diriyah development at night"]], summary:"The structural system uses precast concrete columns with corbels supporting precast band beams. Depending on the span, the floor system uses hollow-core slabs or double tees. Some areas incorporate precast U-section beams and planted precast columns.", scope:["Design of precast band beams.","Beam typing on floor framing plans based on design requirements.","General connection details between structural elements."]},
-  mosque: {title:"Al-Jahra Mosque",location:"Kuwait · Prestressed concrete",images:[["mosque.webp","Mosque exterior"],["mosque-beam-model.webp","Precast beam and slab connection model"],["mosque-beam-detail.webp","Prestressed I-beam section and detailing"]],summary:"The mosque uses a hybrid structural system of cast-in-situ columns, beams and walls, with hollow-core slabs resting on beam ledges. A 21 m clear span was achieved using four precast prestressed I-beams with 28 strands, supported on 1 m × 1 m cast-in-situ concrete columns with corbels.",scope:["Hybrid precast and cast-in-situ concrete system.","Long-span prestressed precast beams.","Two of the precast beams also support part of the cast-in-situ dome."],note:"21 m clear span · Four precast prestressed I-beams"},
-  flagler:{title:"South Flagler House",location:"West Palm Beach, Florida, USA · Precast cladding",images:[["flagler.webp","Waterfront residential towers"],["flagler-evening.webp","South Flagler House at sunset"]],summary:"A mixed-use development comprising 109 residential units, resort-quality amenities, co-working space and retail, located on the waterfront at the southern edge of West Palm Beach’s arts district.",scope:["Structural analysis and design of the precast concrete cladding panels.","Precast exterior panels forming the outside skin of both tower buildings."]},
-  teamlab:{title:"teamLab Phenomena",location:"Abu Dhabi, UAE · Complex geometry",images:[["teamlab.webp","Exterior of teamLab Phenomena"],["teamlab-exterior.webp","Architectural form and waterfront setting"],["teamlab-rhino.webp","3D Rhino model of the complex surface geometry"],["teamlab-panels.webp","Cladding panel analysis and computational workflow"]],summary:"Located in the Saadiyat Cultural District alongside major cultural landmarks, teamLab Phenomena combines complex organic geometry with a distinctive architectural experience. Computational design tools were essential to the structural analysis of more than 1,000 complex-geometry cladding panels.",scope:["Structural analysis of GFRC (glass fiber reinforced concrete) wall cladding.","Structural analysis of GRP (glass reinforced polymer) roof cladding panels.","Use of structural and computational design workflows to handle complex panel geometries."],note:"1,000+ complex-geometry cladding panels"},
-  palm:{title:"Palm Jebel Ali Beach",location:"Dubai, UAE · Computational design",images:[["palm.webp","Beach development architectural rendering"],["palm-map.webp","Palm Jebel Ali context and masterplan"],["palm-rhino.webp","Rhino geometric model"],["palm-grasshopper.webp","Grasshopper computational model"],["palm-etabs.webp","ETABS structural analysis model"]],summary:"The beach development combines architectural forms with complex geometry. Computational methods facilitate the transfer of architectural geometry into structural workflows and improve communication between design disciplines.",scope:["Computational workflows for complex architectural geometry.","Rhino and Grasshopper modeling.","ETABS structural analysis model development."]},
-  area56:{title:"Area 56",location:"Dubai, UAE · Structural coordination",images:[["area-56-rvt.webp","Revit model of the circular structure"],["area-56-etabs.webp","ETABS structural analysis model"],["area-56-envelope.webp","Building-envelope geometry"]],summary:"A cost-driven project characterized by complex circular geometry, requiring careful structural and analytical consideration. The design required substantial detail and extensive coordination with Architecture and MEP teams for integration and constructability.",scope:["Detailed structural analysis and design of complex circular geometry.","Multidisciplinary coordination with architecture and MEP teams.","Enhanced verification and rigorous engineering judgment due to the facility’s highest-risk classification."],note:"Complex geometry · Revit & ETABS · Multidisciplinary coordination"}
+  diriyah: {
+    images: [
+      ["diriyah.webp", "Aerial view of the Diriyah development"],
+      ["diriyah-night.webp", "Diriyah development at night"]
+    ],
+    title: 'Diriyah', location: 'Saudi Arabia · Precast concrete',
+    fact: ['Band beams', 'Precast framing'],
+    summary: 'Corbels on precast columns support the band beams. The floor system uses hollow-core slabs or double tees depending on the span.',
+    scope: ['Designed precast band beams.', 'Assigned beam types on floor framing plans to meet design requirements.', 'Detailed connections between structural elements.']
+  },
+  mosque: {
+    images: [
+      ["mosque.webp", "Mosque exterior"],
+      ["mosque-beam-model.webp", "Precast beam and slab connection model"],
+      ["mosque-beam-detail.webp", "Prestressed I-beam section and detailing"]
+    ],
+    title: 'Al-Jahra Mosque', location: 'Kuwait · Prestressed concrete',
+    fact: ['21 m', 'Clear span'], heading: 'Structural system',
+    summary: 'Four prestressed concrete I-beams span the hall. Two of them also carry part of the cast-in-place dome.',
+    scope: ['The precast beams rest on corbels on 1 m × 1 m cast-in-place columns.', 'Hollow-core slabs sit on ledges along the beams.', 'Cast-in-place walls and beams complete the hybrid concrete structure.']
+  },
+  flagler: {
+    images: [
+      ["flagler.webp", "Waterfront residential towers"],
+      ["flagler-evening.webp", "South Flagler House at sunset"]
+    ],
+    title: 'South Flagler House', location: 'West Palm Beach, USA · Precast cladding',
+    fact: ['109', 'Residential units'],
+    summary: 'Precast concrete panels form the façades of two waterfront towers at the southern edge of the arts district.',
+    scope: ['Analyzed and designed the architectural precast panels for both towers.', 'The development combines residential units with shared amenities, co-working space and retail.']
+  },
+  teamlab: {
+    images: [
+      ["teamlab.webp", "Exterior of teamLab Phenomena"],
+      ["teamlab-exterior.webp", "Architectural form and waterfront setting"],
+      ["teamlab-rhino.webp", "3D Rhino model of the complex surface geometry"],
+      ["teamlab-panels.webp", "Cladding panel analysis and computational workflow"]
+    ],
+    title: 'teamLab Phenomena', location: 'Abu Dhabi, UAE · Complex geometry',
+    fact: ['1,000+', 'Complex cladding panels'],
+    summary: 'The curved envelope of this Saadiyat Cultural District building combines two cladding materials across its walls and roof.',
+    scope: ['Analyzed glass fiber reinforced concrete (GFRC) wall panels.', 'Checked glass reinforced polymer (GRP) roof panels.', 'Used computational models to analyze complex panel shapes.']
+  },
+  palm: {
+    images: [
+      ["palm.webp", "Beach development architectural rendering"],
+      ["palm-map.webp", "Palm Jebel Ali context and masterplan"],
+      ["palm-rhino.webp", "Rhino geometric model"],
+      ["palm-grasshopper.webp", "Grasshopper computational model"],
+      ["palm-etabs.webp", "ETABS structural analysis model"]
+    ],
+    title: 'Palm Jebel Ali Beach', location: 'Dubai, UAE · Computational design',
+    fact: ['Rhino to ETABS', 'Model transfer'],
+    summary: 'The beach development’s curved architectural forms required a workflow for translating complex geometry into a structural analysis model.',
+    scope: ['Modeled architectural geometry in Rhino.', 'Used Grasshopper to develop the computational model.', 'Developed the structural analysis model in ETABS.']
+  },
+  area56: {
+    images: [
+      ["area-56-rvt.webp", "Revit model of the circular structure"],
+      ["area-56-etabs.webp", "ETABS structural analysis model"],
+      ["area-56-envelope.webp", "Building-envelope geometry"]
+    ],
+    title: 'Area 56', location: 'Dubai, UAE · Structural coordination',
+    fact: ['Revit & ETABS', 'Circular structure'],
+    summary: 'The circular geometry required close coordination between structural, architectural and building services teams to keep the design practical to build.',
+    scope: ['Analyzed and designed the circular structure.', 'Coordinated the structure with architectural and MEP systems.', 'Performed additional verification for the facility’s high risk classification.']
+  }
 };
+
 const menu = document.querySelector('.menu-toggle'), nav = document.querySelector('#site-nav');
 const dialog=document.querySelector('#project-dialog'), content=document.querySelector('#dialog-content');
-let project=null, slide=0, trigger=null;
-function setSlide(i){slide=(i+project.images.length)%project.images.length;const [src,caption]=project.images[slide];const img=content.querySelector('.gallery-main img');img.src='assets/'+src;img.alt=caption;content.querySelector('.gallery-caption').textContent=caption;content.querySelectorAll('.gallery-thumbs button').forEach((button,j)=>{button.classList.toggle('current',j===slide);button.setAttribute('aria-pressed',String(j===slide))})}
-function openProject(id,el){project=projects[id];if(!project)return;trigger=el;slide=0;const [src,caption]=project.images[0];content.innerHTML='<div class="dialog-hero"><div class="gallery-main"><img src="assets/'+src+'" alt="'+caption+'"><div class="gallery-nav"><button type="button" aria-label="Previous image">‹</button><button type="button" aria-label="Next image">›</button></div></div><p class="gallery-caption" aria-live="polite">'+caption+'</p><div class="gallery-thumbs">'+project.images.map(([src,cap],i)=>'<button type="button" aria-pressed="'+(i===0)+'" class="'+(i===0?'current':'')+'" aria-label="'+cap+'" data-slide="'+i+'"><img src="assets/'+src+'" alt=""></button>').join('')+'</div></div><div class="detail-copy"><p class="location">'+project.location+'</p><h2 id="dialog-title">'+project.title+'</h2><p>'+project.summary+'</p><h3>Engineering scope</h3><ul>'+project.scope.map(s=>'<li>'+s+'</li>').join('')+'</ul>'+(project.note?'<p class="detail-note">'+project.note+'</p>':'')+'</div>';
- const [prev,next]=content.querySelectorAll('.gallery-nav button');prev.addEventListener('click',()=>setSlide(slide-1));next.addEventListener('click',()=>setSlide(slide+1));content.querySelectorAll('[data-slide]').forEach(b=>b.addEventListener('click',()=>setSlide(Number(b.dataset.slide))));dialog.showModal();document.body.style.overflow='hidden';dialog.querySelector('.dialog-close').focus();dialog.scrollTop=0;
+const cards = [...document.querySelectorAll('.project-card')];
+const projectIds = cards.map(card => card.dataset.project);
+const viewer = document.createElement('dialog');
+viewer.id = 'image-viewer';
+viewer.setAttribute('aria-label', 'Full-size project image');
+document.body.append(viewer);
+
+const arrows = '<button aria-label="Previous image" data-step="-1">←</button><button aria-label="Next image" data-step="1">→</button>';
+viewer.innerHTML = `
+  <div class="tools">
+    <button aria-label="Zoom out" data-zoom="-1">−</button>
+    <button aria-label="Reset zoom" class="scale">100%</button>
+    <button aria-label="Zoom in" data-zoom="1">+</button>
+    <button class="exit" aria-label="Close image viewer" autofocus>×</button>
+  </div>
+  <div class="canvas"><img alt="" draggable="false"></div>
+  <div class="image-bar"><span aria-live="polite"></span>${arrows}</div>`;
+content.innerHTML = `
+  <div class="case-title" aria-live="polite">
+    <p class="location"></p><h2 id="dialog-title"></h2>
+    <div class="fact"><strong></strong><span></span></div>
+  </div>
+  <div class="gallery">
+    <button class="preview" aria-label="Open full-size image">
+      <img alt="" draggable="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+    </button>
+    <div class="image-bar"><b></b><span aria-live="polite"></span>${arrows}</div>
+    <div class="thumbs"></div>
+  </div>
+  <div class="scope"><p></p><h3></h3><ul></ul></div>
+  <div class="case-nav">
+    <button data-project-step="-1">← Previous project</button>
+    <button data-project-step="1">Next project →</button>
+  </div>`;
+
+const part = selector => content.querySelector(selector);
+const preview = part('.preview');
+const canvas = viewer.querySelector('.canvas');
+const large = canvas.querySelector('img');
+let activeId, slide, trigger, returnHash;
+let scale = 1, x = 0, y = 0;
+
+function transformImage() {
+  // Clamp against the actual contained picture, including portrait images.
+  const fit = Math.min(canvas.clientWidth / (large.naturalWidth || 1),
+    canvas.clientHeight / (large.naturalHeight || 1));
+  const limit = (value, size) => Math.min(Math.max(0, size), Math.max(-Math.max(0, size), value));
+  x = limit(x, (large.naturalWidth * fit * scale - canvas.clientWidth) / 2);
+  y = limit(y, (large.naturalHeight * fit * scale - canvas.clientHeight) / 2);
+  large.style.transform = `translate(${x}px,${y}px) scale(${scale})`;
+  viewer.querySelector('.scale').textContent = Math.round(scale * 100) + '%';
 }
-document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>openProject(b.dataset.open,b)));
-const cards = [...document.querySelectorAll(".project-card")];
-cards.forEach(card=>{const b=card.querySelector('.project-image');b.addEventListener('click',()=>openProject(card.dataset.project,b))});
-dialog.querySelector('.dialog-close').addEventListener('click',()=>dialog.close());
-dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
-dialog.addEventListener('close',()=>{document.body.style.overflow='';trigger?.focus()});
-dialog.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();setSlide(slide-1)}if(e.key==='ArrowRight'){e.preventDefault();setSlide(slide+1)}});
+function zoom(value) {
+  scale = Math.min(6, Math.max(1, value));
+  if (scale === 1) x = y = 0;
+  transformImage();
+}
+viewer.querySelectorAll('[data-zoom]').forEach(b => {
+  b.onclick = () => zoom(scale + Number(b.dataset.zoom) * 0.5);
+});
+viewer.querySelector('.scale').onclick = () => zoom(1);
+viewer.querySelector('.exit').onclick = () => viewer.close();
+canvas.ondblclick = () => zoom(scale === 1 ? 2 : 1);
+canvas.addEventListener('wheel', e => {
+  if (e.ctrlKey) return;
+  e.preventDefault();
+  zoom(scale - Math.sign(e.deltaY) * 0.25);
+}, {passive:false});
+window.addEventListener('resize', () => { if (viewer.open) transformImage(); });
+
+function setSlide(index) {
+  const images = projects[activeId].images;
+  slide = (index + images.length) % images.length;
+  const [filename, caption] = images[slide];
+  const count = [slide + 1, images.length].map(n => String(n).padStart(2,'0')).join(' / ');
+  for (const img of [preview.querySelector('img'), large]) {
+    img.src = 'assets/' + filename;
+    img.alt = caption;
+  }
+  preview.classList.toggle('technical', activeId === 'area56' ||
+    (slide > 0 && !['diriyah-night.webp','flagler-evening.webp','teamlab-exterior.webp'].includes(filename)));
+  part('.image-bar b').textContent = count;
+  part('.image-bar span').textContent = caption;
+  viewer.querySelector('.image-bar span').textContent = count + ' · ' + caption;
+  content.querySelectorAll('[data-slide]').forEach((b,i) => b.setAttribute('aria-pressed',i === slide));
+  zoom(1);
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    (viewer.open ? large : preview.querySelector('img')).animate([{opacity:.45},{opacity:1}],180);
+  }
+}
+function openProject(id, origin) {
+  if (!projectIds.includes(id)) return;
+  if (!dialog.open) {
+    trigger = origin;
+    returnHash = location.hash.startsWith('#project/') ? '#projects' : location.hash;
+  }
+  activeId = id;
+  const item = projects[id];
+  part('.location').textContent = item.location;
+  part('h2').textContent = item.title;
+  part('.fact strong').textContent = item.fact[0];
+  part('.fact span').textContent = item.fact[1];
+  part('.scope p').textContent = item.summary;
+  part('h3').textContent = item.heading || 'Engineering scope';
+  part('ul').replaceChildren(...item.scope.map(text => {
+    const li = document.createElement('li');
+    li.textContent = text;
+    return li;
+  }));
+  part('.thumbs').replaceChildren(...item.images.map(([filename, caption],i) => {
+    const b = document.createElement('button');
+    b.dataset.slide = i;
+    b.setAttribute('aria-label',caption);
+    const img = new Image();
+    img.src = 'assets/' + filename;
+    img.alt = '';
+    b.append(img);
+    b.onclick = () => setSlide(i);
+    return b;
+  }));
+  setSlide(0);
+  if (!dialog.open) {
+    dialog.showModal();
+    document.body.style.overflow = 'hidden';
+  }
+  content.scrollTop = 0;
+  history.replaceState(history.state,'','#project/' + id);
+}
+function readProjectHash() {
+  const id = location.hash.split('#project/')[1];
+  if (viewer.open) viewer.close();
+  if (projectIds.includes(id)) openProject(id);
+  else if (dialog.open) dialog.close();
+}
+window.addEventListener('hashchange',readProjectHash);
+document.querySelectorAll('[data-open]').forEach(b => b.onclick = () => openProject(b.dataset.open,b));
+cards.forEach(card => {
+  const b = card.querySelector('.project-image');
+  b.onclick = () => openProject(card.dataset.project,b);
+});
+content.querySelectorAll('[data-project-step]').forEach(b => {
+  b.onclick = () => {
+    const i = projectIds.indexOf(activeId) + Number(b.dataset.projectStep);
+    openProject(projectIds[(i + projectIds.length) % projectIds.length]);
+  };
+});
+dialog.querySelector('.dialog-close').onclick = () => dialog.close();
+dialog.onclick = e => { if (e.target === dialog) dialog.close(); };
+dialog.onclose = () => {
+  document.body.style.overflow = '';
+  if (location.hash.startsWith('#project/')) {
+    history.replaceState(history.state,'',location.pathname + location.search + returnHash);
+  }
+  if (trigger) trigger.focus({preventScroll:true});
+  else document.querySelector('#projects').scrollIntoView();
+};
+[viewer,dialog].forEach(panel => {
+  panel.querySelectorAll('[data-step]').forEach(b => b.onclick = () => setSlide(slide + Number(b.dataset.step)));
+  panel.onkeydown = event => {
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      setSlide(slide + (event.key === 'ArrowRight' ? 1 : -1));
+    }
+  };
+});
+
+// A horizontal swipe turns the page at fit size. Dragging a magnified image pans it.
+for (const surface of [preview, canvas]) {
+  let start, swiped;
+  surface.onpointerdown = e => {
+    if (!e.isPrimary) return;
+    start = {x:e.clientX,y:e.clientY,left:x,top:y};
+    swiped = false;
+    surface.setPointerCapture(e.pointerId);
+  };
+  surface.onpointermove = e => {
+    if (!start || !e.isPrimary || surface !== canvas || scale === 1) return;
+    x = start.left + e.clientX - start.x;
+    y = start.top + e.clientY - start.y;
+    transformImage();
+  };
+  surface.onpointercancel = () => { start = null; };
+  surface.onpointerup = e => {
+    if (!start || !e.isPrimary) return;
+    const dx = e.clientX - start.x, dy = e.clientY - start.y;
+    swiped = Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy);
+    if (swiped && (surface === preview || scale === 1)) setSlide(slide + (dx < 0 ? 1 : -1));
+    start = null;
+  };
+  if (surface === preview) surface.onclick = e => {
+    if (swiped && e.detail) return;
+    viewer.showModal();
+    zoom(1);
+  };
+}
+readProjectHash();
 
 const header = document.querySelector('header');
 const links = [...nav.querySelectorAll('a')];
